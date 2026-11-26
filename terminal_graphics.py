@@ -69,7 +69,7 @@ def clear_terminal():
 def main_terminal(grid):
     """
     Funktionen ansvarar för att skapa terminalvyobjekten för varje lösare
-    inparameter: grid (matrix)
+    inparameter: grid (matris)
     return: terminal_windows (tupler av objekt ur klassen Maze_terminal)
     """
 
@@ -85,7 +85,7 @@ def main_terminal(grid):
 def print_maze_terminal(terminal_windows, maze):
     """
     Funktionen ansvarar för att skriva utt varje labyrintvy med dess markör bredvid varandra i terminalen.
-    inparameter: terminal_windows, maze (tupler av objekt ur klassen Maze_terminal, matrix)
+    inparameter: terminal_windows, maze (tupler av objekt ur klassen Maze_terminal, matris)
     return: None
     """
 
@@ -97,12 +97,12 @@ def print_maze_terminal(terminal_windows, maze):
     
 
     
-def update(terminal_windows, solvers, maze, GOAL):
+def terminal_maze_update(terminal_windows, solvers, maze, GOAL):
     """
     Funktionen ansvarar för att uppdatera varje vy efter varje steg, genom att rensa och printa ut en ny
     labyrint för varje steg
     inparameter: terminal_windows, solvers, maze, GOAL (tupler av objekt ur klassen Maze_terminal,
-    tupler av objekt ur klassen Maze_solver från modulen "algorithm.py", matrix, tupler) 
+    tupler av objekt ur klassen Maze_solver från modulen "algorithm.py", matris, tupler) 
     return: None
     """
 
@@ -123,11 +123,11 @@ def update(terminal_windows, solvers, maze, GOAL):
             
 
 
-def final_update(terminal_windows, solvers, maze):
+def final_terminal_maze_update(terminal_windows, solvers, maze):
     """
     Funktionen ansvarar för att printa ut den slutliga vyn för varje lösare och dess labyrint med antalet steg varje lösare tagit
     inparameter: terminal_windows, solvers, maze
-    (tupler av objekt ur klassen Maze_terminal, tupler av objekt ur klassen Maze_solver från modulen "algorithm.py", matrix)
+    (tupler av objekt ur klassen Maze_terminal, tupler av objekt ur klassen Maze_solver från modulen "algorithm.py", matris)
     return: None
     """
 

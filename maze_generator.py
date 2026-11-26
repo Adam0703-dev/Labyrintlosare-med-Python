@@ -14,9 +14,8 @@ def maze_reader(file):
     """
     Funktionen ansvarar för att läsa in värdena ur en textfil och omvandla den till en matris av integers
     inparameter: file (str)
-    return: maze (matrix)
+    return: maze (matris)
     """
-
 
     maze = []
     with open(file, "r", encoding="utf-8") as file:
@@ -31,15 +30,15 @@ def maze_reader(file):
             grid = file.readline().strip()
 
         return maze
-
+    
 
 
 def create_empty_maze(maze):
     """
     Funktionen ansvarar för att skapa en matris av enbart ettor med undanta för nollor vid start och mål
     - labyrint fylld av väggar
-    inparameter: maze (matrix)
-    return: new_maze (matrix)
+    inparameter: maze (matris)
+    return: new_maze (matris)
     """
 
     new_maze = []
@@ -58,12 +57,12 @@ def create_empty_maze(maze):
 
 
 
-def miner(new_maze, position, direction, stack):
+def maze_miner(new_maze, position, direction, stack):
     """
     Funtionen ansvarar för ett steg i skapandet av gången (från ett till noll) för den slumpade labyrinten 
     via en djupet-först-söknings algoritm
-    inparameter: new_maze, position, direction, stack (matrix, tupel, tupel, list)
-    return: new_maze, position, direction, stack (matrix, tupel, tupel, list)
+    inparameter: new_maze, position, direction, stack (matris, tupel, tupel, lista)
+    return: new_maze, position, direction, stack (matris, tupel, tupel, lista)
     """
 
     directions = [(1,0), (0,-1), (-1,0), (0,1)] #ned, vänster, upp, höger
@@ -101,18 +100,18 @@ def miner(new_maze, position, direction, stack):
 
 
 
-def update(new_maze, position, direction):
+def update_miner(new_maze, position, direction):
     """
     Funktionen ansvarar för uppdateringen av funktionen miner, så att en fullständig labyrint från start till slut skapas.
-    inparameter: new_maze, position, direction (matrix, tupel, tupel)
-    return: new_maze, position, direction, stack (matrix, tupel, tupel, list)
+    inparameter: new_maze, position, direction (matris, tupel, tupel)
+    return: new_maze, position, direction, stack (matris, tupel, tupel, lista)
     """
 
     stack = [position]
 
     while stack != []:
         
-        new_maze, position, direction, stack = miner(new_maze, position, direction, stack)
+        new_maze, position, direction, stack = maze_miner(new_maze, position, direction, stack)
 
     return new_maze, position, direction, stack
         

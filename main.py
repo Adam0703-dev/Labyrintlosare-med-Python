@@ -22,39 +22,39 @@ def terminal():
     Welcome to the Maze solver!
     
     1. Start program in terminal
-    2. Generate new maze
+    2. Generate new starting maze
     3. Open graphic view
     4. End program
     """)
 
-    choice = input("Choose an alternative (1-4): ")
+    choice = input("Choose an alternative (1-4): ").strip()
     return choice
 
 
 def initiate_terminal_maze(solvers, maze, GOAL):
     """
     funktionen ansvarar för att sätta igång vyn för labyrinterna med dess lösare i terminalen
-    inparameter: solvers, maze, GOAL (tupel, matrix, tupel)
+    inparameter: solvers, maze, GOAL (tupel, matris, tupel)
     return: None
     """
 
     terminal_windows = terminal_graphics.main_terminal(maze)
-    terminal_graphics.update(terminal_windows, solvers, maze, GOAL)
-    terminal_graphics.final_update(terminal_windows, solvers, maze)
+    terminal_graphics.terminal_maze_update(terminal_windows, solvers, maze, GOAL)
+    terminal_graphics.final_terminal_maze_update(terminal_windows, solvers, maze)
     
 
 
 def initiate_random_maze_generator(maze, direction):
     """
     funktionen ansvarar för att generera en ny labyrint för lösaren att ta sig igenom
-    inparameter: maze, direction (matrix, tupel)
-    return: new_maze (matrix)
+    inparameter: maze, direction (matris, tupel)
+    return: new_maze (matris)
     """
 
     clear_terminal()
     miner_position = (1,1)
     new_maze = maze_generator.create_empty_maze(maze)
-    maze_generator.update(new_maze, miner_position, direction)
+    maze_generator.update_miner(new_maze, miner_position, direction)
     return new_maze
     
 
@@ -63,7 +63,7 @@ def initiate_graphic_maze(position, direction, maze, solvers, step_count, GOAL):
     """
     funktionen ansvarar för att sätta igång det grafiska användargränssnittet för lösarna och labyrinten
     med möjlighet att generera nya labyrinter i vyn
-    inparameter: position, direction, maze, solvers, step_count, GOAL (tupel, tupel, matrix, tupel, int, tupel)
+    inparameter: position, direction, maze, solvers, step_count, GOAL (tupel, tupel, matris, tupel, int, tupel)
     return: None
     """
 
@@ -71,7 +71,7 @@ def initiate_graphic_maze(position, direction, maze, solvers, step_count, GOAL):
 
     window = graphics.Maze_window(position, direction, maze, step_count, GOAL,
     lambda: initiate_random_maze_generator(maze, direction))
-    window.maze_frame[0].after_id = window.maze_frame[0].after(100, graphics.update, window.maze_frame, solvers,
+    window.maze_frame[0].after_id = window.maze_frame[0].after(100, graphics.graphic_update, window.maze_frame, solvers,
     GOAL, window.create_new_maze_button)   #Ett labyrintfönster väljs for att initiera uppdateringsloopen
     window.maze_frame[0].mainloop()
 
@@ -112,7 +112,7 @@ def main():
 
             elif choice =="2":
                 maze = initiate_random_maze_generator(maze, start_direction)
-                print("\n    New maze has been generated - try starting the program again! ")
+                print("\n    A new starting maze has been generated - try starting the program again! ")
 
 
             elif choice == "3":

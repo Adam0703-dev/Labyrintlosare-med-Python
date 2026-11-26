@@ -26,7 +26,7 @@ class Maze_frame(Frame):
     def __init__(self, position, maze, step_count, strategy, after_id):
         """
         Konstruktorn ger nödvändiga attribut för objekten i klassen
-        inparameter: position, maze, step_count, strategy, after_id (tupel, matrix, int, str, str|int)
+        inparameter: position, maze, step_count, strategy, after_id (tupel, matris, int, str, str|int)
         return: None
         """
 
@@ -92,34 +92,34 @@ class Maze_frame(Frame):
         """
         
         row, column = position
-        x = column * self.square_length
-        y = row * self.square_length
-        end_x = (column + 1) * self.square_length
-        end_y = (row + 1) * self.square_length
-        self.canvas.coords(self.box, x + self.square_length/10, y + self.square_length/10,
-        end_x - self.square_length/10, end_y - self.square_length/10)
+        x_coords = column * self.square_length
+        y_coords = row * self.square_length
+        end_x_coords = (column + 1) * self.square_length
+        end_y_coords = (row + 1) * self.square_length
+        self.canvas.coords(self.box, x_coords + self.square_length/10, y_coords + self.square_length/10,
+        end_x_coords - self.square_length/10, end_y_coords - self.square_length/10)
 
 
 
     def maze_grid(self, maze):
         """
         Metoden ansvarar för att illustrera vägg och gång för varje labyrint
-        inparameter: maze (matrix)
+        inparameter: maze (matris)
         return: None
         """
 
         for row in range(len(maze)):
             for column in range(len(maze[row])):
-                x = column * self.square_length
-                y = row * self.square_length
-                end_x = (column + 1) * self.square_length
-                end_y = (row + 1) * self.square_length
+                x_coords = column * self.square_length
+                y_coords = row * self.square_length
+                end_x_coords = (column + 1) * self.square_length
+                end_y_coords = (row + 1) * self.square_length
 
                 if maze[row][column] == 0:
-                    self.canvas.create_rectangle(x, y, end_x, end_y, fill = "black")
+                    self.canvas.create_rectangle(x_coords, y_coords, end_x_coords, end_y_coords, fill = "black")
 
                 else:
-                    self.canvas.create_rectangle(x, y, end_x, end_y, fill = "green")
+                    self.canvas.create_rectangle(x_coords, y_coords, end_x_coords, end_y_coords, fill = "green")
 
 
 
@@ -133,7 +133,7 @@ class Maze_window:
         """
         Konstruktorn ansvarar för att ge nödvändiga inparametrar för objektet, huvudfönster.
         inparameter: position, direction, maze, step_count, GOAL, new_maze_function 
-        (tupel, tupel, matrix, int, tupel, lambda function)
+        (tupel, tupel, matris, int, tupel, lambda funktion)
         return: None
         """
 
@@ -164,7 +164,7 @@ class Maze_window:
     def generate_maze_frames(self, position, maze, step_count):
         """
         Metoden ansvarar för att skapa objekt ur Maze_frame - klassen
-        inparameter: position, maze, step_count (tupel, matrix, int)
+        inparameter: position, maze, step_count (tupel, matris, int)
         return: None
         """
         
@@ -202,7 +202,7 @@ class Maze_window:
         self.new_maze = self.new_maze_function()
         self.restart_maze(position, step_count)
         self.restart_solvers(position, direction, step_count)
-        self.maze_frame[0].after_id = self.maze_frame[0].after(100, update, self.maze_frame,
+        self.maze_frame[0].after_id = self.maze_frame[0].after(100, graphic_update, self.maze_frame,
         self.solvers, GOAL, self.create_new_maze_button)
 
 
@@ -253,7 +253,7 @@ class Maze_window:
 
 
 
-def update(maze_frame, solvers, GOAL, create_new_maze_button):
+def graphic_update(maze_frame, solvers, GOAL, create_new_maze_button):
     """
     Funktionen ansvarar för varje uppdaterad vy/rörelse för varje gång en lösare tar ett steg
     inparameter: maze_frame, solvers, GOAL, create_new_maze_button (tupel, tupel, tupel, objekt från klassen Button)
@@ -268,7 +268,7 @@ def update(maze_frame, solvers, GOAL, create_new_maze_button):
             maze_view.step_counter(solver.step_count)
 
     if (solvers[0].position != GOAL) or (solvers[1].position != GOAL):
-        maze_view.after_id = maze_view.after(100, update, maze_frame, solvers, GOAL, create_new_maze_button)
+        maze_view.after_id = maze_view.after(100, graphic_update, maze_frame, solvers, GOAL, create_new_maze_button)
 
     else:
         
