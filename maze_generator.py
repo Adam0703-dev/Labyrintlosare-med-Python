@@ -57,12 +57,12 @@ def create_empty_maze(maze):
 
 
 
-def maze_miner(new_maze, position, direction, stack):
+def maze_miner(new_maze, position, stack):
     """
     Funtionen ansvarar för ett steg i skapandet av gången (från ett till noll) för den slumpade labyrinten 
     via en djupet-först-söknings algoritm
-    inparameter: new_maze, position, direction, stack (matris, tupel, tupel, lista)
-    return: new_maze, position, direction, stack (matris, tupel, tupel, lista)
+    inparameter: new_maze, position, stack (matris, tupel, lista)
+    return: position (tupel)
     """
 
     directions = [(1,0), (0,-1), (-1,0), (0,1)] #ned, vänster, upp, höger
@@ -92,26 +92,24 @@ def maze_miner(new_maze, position, direction, stack):
                 position = stack[-1]
 
     if len(new_maze) % 2 == 0:
-        new_maze[- 2][-2] = 0
-        new_maze[-3][-2] = 0
+        new_maze[-2][-2] = 0
+        new_maze[-3][-2] = 0   #Lägger gång så att även jämna labyrintformat har en fullständig lösning
              
             
-    return new_maze, position, direction, stack
+    return position
 
 
 
-def update_miner(new_maze, position, direction):
+def update_miner(new_maze, position):
     """
-    Funktionen ansvarar för uppdateringen av funktionen miner, så att en fullständig labyrint från start till slut skapas.
-    inparameter: new_maze, position, direction (matris, tupel, tupel)
-    return: new_maze, position, direction, stack (matris, tupel, tupel, lista)
+    Funktionen ansvarar för uppdateringen av funktionen maze_miner, så att en fullständig labyrint från start till slut skapas.
+    inparameter: new_maze, position (matris, tupel)
+    return: None
     """
 
     stack = [position]
 
     while stack != []:
         
-        new_maze, position, direction, stack = maze_miner(new_maze, position, direction, stack)
-
-    return new_maze, position, direction, stack
+        position = maze_miner(new_maze, position, stack)
         

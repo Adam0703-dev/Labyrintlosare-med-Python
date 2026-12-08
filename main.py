@@ -6,7 +6,7 @@ kan generera en labyrint, såväl som låta två lösare, en som följer vänste
 """
 
 import graphics
-from algorithm import *
+from algorithm import create_solvers
 import maze_generator
 import terminal_graphics
 from terminal_graphics import clear_terminal
@@ -20,6 +20,9 @@ def terminal():
 
     print(f"""
     Welcome to the Maze solver!
+
+    This is a program that lets two solvers solve a random maze. The first solver follows the left wall until
+    it reaches to goal, whilst the second solver follows the right wall.
     
     1. Start program in terminal
     2. Generate new starting maze
@@ -44,17 +47,17 @@ def initiate_terminal_maze(solvers, maze, GOAL):
     
 
 
-def initiate_random_maze_generator(maze, direction):
+def initiate_random_maze_generator(maze):
     """
     funktionen ansvarar för att generera en ny labyrint för lösaren att ta sig igenom
-    inparameter: maze, direction (matris, tupel)
+    inparameter: maze (matris)
     return: new_maze (matris)
     """
 
     clear_terminal()
     miner_position = (1,1)
     new_maze = maze_generator.create_empty_maze(maze)
-    maze_generator.update_miner(new_maze, miner_position, direction)
+    maze_generator.update_miner(new_maze, miner_position)
     return new_maze
     
 
@@ -70,8 +73,8 @@ def initiate_graphic_maze(position, direction, maze, solvers, step_count, GOAL):
     clear_terminal()
 
     window = graphics.Maze_window(position, direction, maze, step_count, GOAL,
-    lambda: initiate_random_maze_generator(maze, direction))
-    window.maze_frame[0].after_id = window.maze_frame[0].after(100, graphics.graphic_update, window.maze_frame, solvers,
+    lambda: initiate_random_maze_generator(maze))
+    window.maze_frame[0].after_id = window.maze_frame[0].after(graphics.UPDATE_SPEED, graphics.graphic_update, window.maze_frame, solvers,
     GOAL, window.create_new_maze_button)   #Ett labyrintfönster väljs for att initiera uppdateringsloopen
     window.maze_frame[0].mainloop()
 
@@ -101,9 +104,7 @@ def main():
 
         while True:
 
-            left_solver = Maze_solver(position, maze, start_direction, step_count, "left")
-            right_solver = Maze_solver(position, maze, start_direction, step_count, "right")
-            solvers = (left_solver, right_solver)
+            solvers = create_solvers(position, maze, start_direction, step_count)
 
             choice = terminal()
 
@@ -111,8 +112,8 @@ def main():
                 initiate_terminal_maze(solvers, maze, GOAL)
 
             elif choice =="2":
-                maze = initiate_random_maze_generator(maze, start_direction)
-                print("\n    A new starting maze has been generated - try starting the program again! ")
+                maze = initiate_random_maze_generator(maze)
+                print("\n    Choose option 1 or 3 to solve the new maze")
 
 
             elif choice == "3":

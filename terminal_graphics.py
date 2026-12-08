@@ -7,6 +7,8 @@ Filen terminal_graphics ansvarar för att skapa labyrinten så att den kan ses i
 import time
 import os
 
+UPDATE_RATE = 0.1
+
 class Maze_terminal:
     """
     Klassen Maze_terminal ansvarar för att skapa varje vyobjekt i terminalen
@@ -112,12 +114,12 @@ def terminal_maze_update(terminal_windows, solvers, maze, GOAL):
             if solver.position != GOAL:
                 direction = solver.movement_direction()
                 solver.one_move(direction)
-            time.sleep(0.1)
+            time.sleep(UPDATE_RATE)
 
         clear_terminal()
         print_maze_terminal(terminal_windows, maze)
         terminal_windows = main_terminal(maze)
-    time.sleep(0.1)
+    time.sleep(UPDATE_RATE)
     
         
             

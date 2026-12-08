@@ -13,9 +13,10 @@ på hur man löser en bugg med stängningen av ett fönster under körandet
 
 
 from tkinter import *
-from algorithm import *
+from algorithm import create_solvers
 
 LENGTH = 600
+UPDATE_SPEED = 100
 
 
 class Maze_frame(Frame):
@@ -23,10 +24,10 @@ class Maze_frame(Frame):
     Denna klass ansvarar för varje frame för labyrintvyobjekten. Den ärver även från klassen Frame
     """
 
-    def __init__(self, position, maze, step_count, strategy, after_id):
+    def __init__(self, position, maze, strategy, after_id):
         """
         Konstruktorn ger nödvändiga attribut för objekten i klassen
-        inparameter: position, maze, step_count, strategy, after_id (tupel, matris, int, str, str|int)
+        inparameter: position, maze, strategy, after_id (tupel, matris, str, str|int)
         return: None
         """
 
@@ -34,8 +35,6 @@ class Maze_frame(Frame):
         self.square_length = (LENGTH/(len(maze)))
         self.strategy = strategy
         self.position = position
-        self.step_count = step_count
-        self.maze = maze
         self.after_id = after_id
         self.frame()
         self.maze_grid(maze)
@@ -141,7 +140,7 @@ class Maze_window:
 
         self.new_maze_function = new_maze_function
 
-        self.generate_maze_frames(position, maze, step_count)
+        self.generate_maze_frames(position, maze)
         self.generate_maze_button(lambda: self.buttonpress(position, direction, step_count, GOAL))
         
         self.main_window.protocol("WM_DELETE_WINDOW", self.closed_main_window)   
@@ -161,17 +160,17 @@ class Maze_window:
 
 
 
-    def generate_maze_frames(self, position, maze, step_count):
+    def generate_maze_frames(self, position, maze):
         """
         Metoden ansvarar för att skapa objekt ur Maze_frame - klassen
-        inparameter: position, maze, step_count (tupel, matris, int)
+        inparameter: position, maze (tupel, matris)
         return: None
         """
         
-        left_maze = Maze_frame(position, maze, step_count, "LEFT:", 0)
+        left_maze = Maze_frame(position, maze, "LEFT:", 0)
         left_maze.grid(row = 0, column = 0)
 
-        right_maze = Maze_frame(position, maze, step_count, "RIGHT:", 0)
+        right_maze = Maze_frame(position, maze, "RIGHT:", 0)
         right_maze.grid(row = 0, column = 1)
 
         self.maze_frame = (left_maze, right_maze)
@@ -202,7 +201,7 @@ class Maze_window:
         self.new_maze = self.new_maze_function()
         self.restart_maze(position, step_count)
         self.restart_solvers(position, direction, step_count)
-        self.maze_frame[0].after_id = self.maze_frame[0].after(100, graphic_update, self.maze_frame,
+        self.maze_frame[0].after_id = self.maze_frame[0].after(UPDATE_SPEED, graphic_update, self.maze_frame,
         self.solvers, GOAL, self.create_new_maze_button)
 
 
@@ -241,15 +240,14 @@ class Maze_window:
 
     def restart_solvers(self, position, direction, step_count):
         """
-        Metoden ansvarar för att starta om attributen för varje objekt/lösare från klassen Maze_solver,
+        Metoden ansvarar för att starta om varje objekt/lösare från klassen Maze_solver,
         i modulen "alghorithm.py".
         inparameter: position, direction, step_count (tupel, tupel, int)
         return: None
         """
 
-        left_solver = Maze_solver(position, self.new_maze, direction, step_count, "left")
-        right_solver = Maze_solver(position, self.new_maze, direction, step_count, "right")
-        self.solvers = (left_solver, right_solver)
+        self.solvers = create_solvers(position, self.new_maze, direction, step_count)
+            
 
 
 
@@ -268,7 +266,7 @@ def graphic_update(maze_frame, solvers, GOAL, create_new_maze_button):
             maze_view.step_counter(solver.step_count)
 
     if (solvers[0].position != GOAL) or (solvers[1].position != GOAL):
-        maze_view.after_id = maze_view.after(100, graphic_update, maze_frame, solvers, GOAL, create_new_maze_button)
+        maze_view.after_id = maze_view.after(UPDATE_SPEED, graphic_update, maze_frame, solvers, GOAL, create_new_maze_button)
 
     else:
         

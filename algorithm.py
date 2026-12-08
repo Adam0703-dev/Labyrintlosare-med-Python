@@ -12,7 +12,7 @@ class Maze_solver:
     """
 
     def __init__(self, position, maze, direction, step_count, strategy):
-        """"
+        """
         Metoden initierar nödvändiga parameterar för klassen
         inparameter: position, maze, direction, step_count, strategy (tupel, lista, tupel, int, str)
         return: None
@@ -83,3 +83,16 @@ class Maze_solver:
                     self.position = (row, column)
                     self.step_count += 1
                     return None
+
+
+def create_solvers(position, maze, direction, step_count):
+    """
+    Funktionen ansvarar för att skapa lösarparet
+    inparameter: position, maze, direction, step_count (tupel, matris, tupel, int)
+    return: solvers (tupel)
+    """
+
+    left_solver = Maze_solver(position, maze, direction, step_count, "left")
+    right_solver = Maze_solver(position, maze, direction, step_count, "right")
+    solvers = (left_solver, right_solver)
+    return solvers
