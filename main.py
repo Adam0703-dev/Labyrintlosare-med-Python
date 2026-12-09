@@ -55,7 +55,7 @@ def initiate_random_maze_generator(maze):
     """
 
     clear_terminal()
-    miner_position = (1,1)
+    miner_position = (1, 1)
     new_maze = maze_generator.create_empty_maze(maze)
     maze_generator.update_miner(new_maze, miner_position)
     return new_maze
@@ -94,7 +94,7 @@ def main():
 
         maze = maze_generator.maze_reader(file)
 
-        START = (0 , 1)
+        START = (0, 1)
         GOAL = (len(maze) - 1, len(maze[-1]) - 2) #näst sista kolumnen av bottenraden av labyrinten
         step_count = 0  
         position = START
@@ -111,7 +111,7 @@ def main():
             if choice == "1":
                 initiate_terminal_maze(solvers, maze, GOAL)
 
-            elif choice =="2":
+            elif choice == "2":
                 maze = initiate_random_maze_generator(maze)
                 print("\n    Choose option 1 or 3 to solve the new maze")
 

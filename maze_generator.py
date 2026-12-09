@@ -16,16 +16,19 @@ def maze_reader(file):
     inparameter: file (str)
     return: maze (matris)
     """
-
     maze = []
     with open(file, "r", encoding="utf-8") as file:
         grid = file.readline().strip()
+
         while grid != "":
             grid = grid.split(",")
+
             for cell in range(len(grid)):
+
                 for value in grid[cell]:
                     value = int(value)
                     grid[cell] = value
+
             maze.append(grid)
             grid = file.readline().strip()
 
@@ -47,9 +50,12 @@ def create_empty_maze(maze):
 
     for _ in range(side_length):
         row_list = []
+        
         for _ in range(side_length):
             row_list.append(1)
+
         new_maze.append(row_list)
+
     new_maze[0][1] = 0 #Start
     new_maze[-1][-2] = 0 #Mål
 
@@ -65,14 +71,12 @@ def maze_miner(new_maze, position, stack):
     return: position (tupel)
     """
 
-    directions = [(1,0), (0,-1), (-1,0), (0,1)] #ned, vänster, upp, höger
+    directions = [(1, 0), (0, -1), (-1, 0), (0, 1)] #ned, vänster, upp, höger
 
     random.shuffle(directions)
 
-
     for direction in directions:
         
-
         if (((len(new_maze) - 1) > (position[0] + 2 * direction[0]) > 0)
         and (len(new_maze[0]) - 1) > (position[1] + 2 * direction[1])  > 0):
 
@@ -87,9 +91,10 @@ def maze_miner(new_maze, position, stack):
                 break
 
     else:
-            stack.pop()
-            if stack != []:
-                position = stack[-1]
+        stack.pop()
+        
+        if stack != []:
+            position = stack[-1]
 
     if len(new_maze) % 2 == 0:
         new_maze[-2][-2] = 0
@@ -107,9 +112,9 @@ def update_miner(new_maze, position):
     return: None
     """
 
+    new_maze[position[0]][position[1]] = 0
     stack = [position]
 
     while stack != []:
-        
         position = maze_miner(new_maze, position, stack)
         

@@ -17,6 +17,7 @@ from algorithm import create_solvers
 
 LENGTH = 600
 UPDATE_SPEED = 100
+WINDOW_SIZE = "1200x700"
 
 
 class Maze_frame(Frame):
@@ -52,6 +53,7 @@ class Maze_frame(Frame):
 
         self.label = Label(self)
         self.label.grid(row = 0)
+
         self.canvas = Canvas(self, width = LENGTH, height = LENGTH, bg = "black")
         self.canvas.grid(row = 1)
 
@@ -82,6 +84,21 @@ class Maze_frame(Frame):
         (position[0] + 1) * self.square_length - self.square_length/10, fill = "white")
 
 
+    def square_coordinate_calculator(self, row, column):
+        """
+        Metoden ansvarar för att beräkna koordinaterna för varje start och endpunkt för varje kvadrat, DVS:
+        väggarna, gångerna och lösarna
+        inparameter: row, column (int, int)
+        return: x_coords, end_x_coords, y_coords, end_y_coords (float, float, float, float)
+        """
+
+        x_coords = column * self.square_length
+        y_coords = row * self.square_length
+        end_x_coords = (column + 1) * self.square_length
+        end_y_coords = (row + 1) * self.square_length
+
+        return x_coords, end_x_coords, y_coords, end_y_coords
+        
 
     def move_solver_marker(self, position): 
         """
@@ -91,10 +108,7 @@ class Maze_frame(Frame):
         """
         
         row, column = position
-        x_coords = column * self.square_length
-        y_coords = row * self.square_length
-        end_x_coords = (column + 1) * self.square_length
-        end_y_coords = (row + 1) * self.square_length
+        x_coords, end_x_coords, y_coords, end_y_coords = self.square_coordinate_calculator(row, column)
         self.canvas.coords(self.box, x_coords + self.square_length/10, y_coords + self.square_length/10,
         end_x_coords - self.square_length/10, end_y_coords - self.square_length/10)
 
@@ -102,26 +116,29 @@ class Maze_frame(Frame):
 
     def maze_grid(self, maze):
         """
-        Metoden ansvarar för att illustrera vägg och gång för varje labyrint
+        Metoden ansvarar för att illustrera, start, mål, vägg och gång för varje labyrint
         inparameter: maze (matris)
         return: None
         """
 
         for row in range(len(maze)):
             for column in range(len(maze[row])):
-                x_coords = column * self.square_length
-                y_coords = row * self.square_length
-                end_x_coords = (column + 1) * self.square_length
-                end_y_coords = (row + 1) * self.square_length
+                x_coords, end_x_coords, y_coords, end_y_coords = self.square_coordinate_calculator(row, column)
 
                 if maze[row][column] == 0:
                     self.canvas.create_rectangle(x_coords, y_coords, end_x_coords, end_y_coords, fill = "black")
-
                 else:
                     self.canvas.create_rectangle(x_coords, y_coords, end_x_coords, end_y_coords, fill = "green")
 
 
+        x_coords, end_x_coords, y_coords, end_y_coords = self.square_coordinate_calculator(0, 1) 
+        self.canvas.create_rectangle(x_coords, y_coords, end_x_coords, end_y_coords, fill = "red") #Start ruta
+        
+        x_coords, end_x_coords, y_coords, end_y_coords = (
+        self.square_coordinate_calculator(len(maze) - 1, len(maze[-1]) - 2))
+        self.canvas.create_rectangle(x_coords, y_coords, end_x_coords, end_y_coords, fill = "blue") #Mål ruta
 
+        
 class Maze_window:
     """
     Klassen Maze_window ansvarar för att skapa fönstret
@@ -155,8 +172,8 @@ class Maze_window:
         """
 
         self.main_window = Tk()
-        self.main_window.geometry("1200x700")
-        self.main_window.config(bg="black")
+        self.main_window.geometry(WINDOW_SIZE)
+        self.main_window.config(bg = "black")
 
 
 
@@ -245,7 +262,6 @@ class Maze_window:
         inparameter: position, direction, step_count (tupel, tupel, int)
         return: None
         """
-
         self.solvers = create_solvers(position, self.new_maze, direction, step_count)
             
 

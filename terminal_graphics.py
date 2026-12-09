@@ -7,7 +7,7 @@ Filen terminal_graphics ansvarar för att skapa labyrinten så att den kan ses i
 import time
 import os
 
-UPDATE_RATE = 0.1
+UPDATE_SPEED = 0.1
 
 class Maze_terminal:
     """
@@ -44,6 +44,9 @@ class Maze_terminal:
                 elif grid[row][column] == 0:
                     new_row.append(" ")
             self.terminal_view.append(new_row)
+
+        self.terminal_view[0][1] = "S"
+        self.terminal_view[-1][-2] = "M"
 
 
     def solver_marker(self, position):
@@ -109,17 +112,21 @@ def terminal_maze_update(terminal_windows, solvers, maze, GOAL):
     """
 
     while (solvers[0].position != GOAL) or (solvers[1].position != GOAL):
+
         for maze_view, solver in zip(terminal_windows, solvers):
             maze_view.solver_marker(solver.position)
+
             if solver.position != GOAL:
                 direction = solver.movement_direction()
                 solver.one_move(direction)
-            time.sleep(UPDATE_RATE)
+
+            time.sleep(UPDATE_SPEED)
 
         clear_terminal()
         print_maze_terminal(terminal_windows, maze)
         terminal_windows = main_terminal(maze)
-    time.sleep(UPDATE_RATE)
+        
+    time.sleep(UPDATE_SPEED)
     
         
             
