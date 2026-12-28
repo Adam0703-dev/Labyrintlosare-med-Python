@@ -5,7 +5,6 @@ filen algorithm ansvarar för att skapa rörelsen och riktningen för varje lös
 förhålla sig till under dess körning.
 """
 
-
 class Maze_solver:
     """
     klassen representerar hela lösaren, från dess aktuella position och riktning till hur många steg den tagit.
@@ -18,13 +17,11 @@ class Maze_solver:
         return: None
         """
 
-
         self.direction = direction
         self.position = position
         self.maze = maze
         self.step_count = step_count
         self.strategy = strategy
-
 
 
     def movement_direction(self):
@@ -46,8 +43,6 @@ class Maze_solver:
         direction_rules = (left_rule, right_rule)
 
         return direction_rules
-
-
 
 
     def one_move(self, direction_rules):

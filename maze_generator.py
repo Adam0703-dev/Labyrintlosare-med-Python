@@ -17,6 +17,7 @@ def maze_reader(file):
     return: maze (matris)
     """
     maze = []
+
     with open(file, "r", encoding="utf-8") as file:
         grid = file.readline().strip()
 
@@ -34,7 +35,6 @@ def maze_reader(file):
 
         return maze
     
-
 
 def create_empty_maze(maze):
     """
@@ -60,7 +60,6 @@ def create_empty_maze(maze):
     new_maze[-1][-2] = 0 #Mål
 
     return new_maze
-
 
 
 def maze_miner(new_maze, position, stack):
@@ -99,10 +98,8 @@ def maze_miner(new_maze, position, stack):
     if len(new_maze) % 2 == 0:
         new_maze[-2][-2] = 0
         new_maze[-3][-2] = 0   #Lägger gång så att även jämna labyrintformat har en fullständig lösning
-             
-            
+                  
     return position
-
 
 
 def update_miner(new_maze, position):
@@ -117,4 +114,3 @@ def update_miner(new_maze, position):
 
     while stack != []:
         position = maze_miner(new_maze, position, stack)
-        

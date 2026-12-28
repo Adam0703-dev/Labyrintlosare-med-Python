@@ -46,7 +46,6 @@ def initiate_terminal_maze(solvers, maze, GOAL):
     terminal_graphics.final_terminal_maze_update(terminal_windows, solvers, maze)
     
 
-
 def initiate_random_maze_generator(maze):
     """
     funktionen ansvarar för att generera en ny labyrint för lösaren att ta sig igenom
@@ -60,7 +59,6 @@ def initiate_random_maze_generator(maze):
     maze_generator.update_miner(new_maze, miner_position)
     return new_maze
     
-
 
 def initiate_graphic_maze(position, direction, maze, solvers, step_count, GOAL):
     """
@@ -77,8 +75,6 @@ def initiate_graphic_maze(position, direction, maze, solvers, step_count, GOAL):
     window.maze_frame[0].after_id = window.maze_frame[0].after(graphics.UPDATE_SPEED, graphics.graphic_update, window.maze_frame, solvers,
     GOAL, window.create_new_maze_button)   #Ett labyrintfönster väljs for att initiera uppdateringsloopen
     window.maze_frame[0].mainloop()
-
-
 
 
 def main():
@@ -115,11 +111,9 @@ def main():
                 maze = initiate_random_maze_generator(maze)
                 print("\n    Choose option 1 or 3 to solve the new maze")
 
-
             elif choice == "3":
                 initiate_graphic_maze(position, start_direction, maze, solvers, step_count, GOAL)
                 
-
             elif choice == "4":
                 clear_terminal()
                 break
@@ -127,11 +121,9 @@ def main():
             else:
                 print(f"\nInvalid input. Try again.")
 
-
     except FileNotFoundError:
         clear_terminal()
         print("Maze not found")
-
 
 
 if __name__ == "__main__":

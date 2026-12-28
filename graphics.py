@@ -11,14 +11,12 @@ på hur man löser en bugg med stängningen av ett fönster under körandet
 
 """
 
-
 from tkinter import *
 from algorithm import create_solvers
 
 LENGTH = 600
 UPDATE_SPEED = 100
 WINDOW_SIZE = "1200x700"
-
 
 class Maze_frame(Frame):
     """
@@ -40,8 +38,6 @@ class Maze_frame(Frame):
         self.frame()
         self.maze_grid(maze)
         self.create_solver_marker()
-
-
 
 
     def frame(self):
@@ -113,7 +109,6 @@ class Maze_frame(Frame):
         end_x_coords - self.square_length/10, end_y_coords - self.square_length/10)
 
 
-
     def maze_grid(self, maze):
         """
         Metoden ansvarar för att illustrera, start, mål, vägg och gång för varje labyrint
@@ -163,7 +158,6 @@ class Maze_window:
         self.main_window.protocol("WM_DELETE_WINDOW", self.closed_main_window)   
 
 
-
     def create_main_window(self):
         """
         Metoden ansvarar för att skapa/initiera huvudfönstret
@@ -174,7 +168,6 @@ class Maze_window:
         self.main_window = Tk()
         self.main_window.geometry(WINDOW_SIZE)
         self.main_window.config(bg = "black")
-
 
 
     def generate_maze_frames(self, position, maze):
@@ -193,7 +186,6 @@ class Maze_window:
         self.maze_frame = (left_maze, right_maze)
 
 
-
     def generate_maze_button(self, buttonpress):
         """
         Metoden ansvarar för att skapa knappobjektet ur klassen Button, som används för att generera en ny labyrint
@@ -205,7 +197,6 @@ class Maze_window:
         command = buttonpress, state = "disabled")
         
         self.create_new_maze_button.grid(row=1, columnspan=2)
-
 
 
     def buttonpress(self, position, direction, step_count, GOAL):
@@ -222,7 +213,6 @@ class Maze_window:
         self.solvers, GOAL, self.create_new_maze_button)
 
 
-
     def closed_main_window(self):
         """
         Metoden ansvarar för stoppning av det grafiska användargränssnittet när fönstret stängs ned
@@ -234,7 +224,6 @@ class Maze_window:
             frame.after_cancel(frame.after_id)
 
         self.main_window.destroy()
-
 
 
     def restart_maze(self, position, step_count):
@@ -264,8 +253,6 @@ class Maze_window:
         """
         self.solvers = create_solvers(position, self.new_maze, direction, step_count)
             
-
-
 
 def graphic_update(maze_frame, solvers, GOAL, create_new_maze_button):
     """

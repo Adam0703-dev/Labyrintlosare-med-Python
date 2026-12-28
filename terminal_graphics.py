@@ -24,7 +24,6 @@ class Maze_terminal:
         self.maze()
 
 
-
     def maze(self):
         """
         Metoden ansvarar för att skapa labyrinten, från ettor och nollor, till "#" och " " 
@@ -70,7 +69,6 @@ def clear_terminal():
     os.system("cls")
 
 
-
 def main_terminal(grid):
     """
     Funktionen ansvarar för att skapa terminalvyobjekten för varje lösare
@@ -86,7 +84,6 @@ def main_terminal(grid):
     return terminal_windows
 
 
-
 def print_maze_terminal(terminal_windows, maze):
     """
     Funktionen ansvarar för att skriva utt varje labyrintvy med dess markör bredvid varandra i terminalen.
@@ -98,8 +95,6 @@ def print_maze_terminal(terminal_windows, maze):
     
     for row in range(len(maze)):
         print(f"{"  ".join(terminal_windows[0].terminal_view[row])}        {"  ".join(terminal_windows[1].terminal_view[row])}")
-
-    
 
     
 def terminal_maze_update(terminal_windows, solvers, maze, GOAL):
@@ -125,13 +120,10 @@ def terminal_maze_update(terminal_windows, solvers, maze, GOAL):
         clear_terminal()
         print_maze_terminal(terminal_windows, maze)
         terminal_windows = main_terminal(maze)
-        
+
     time.sleep(UPDATE_SPEED)
     
         
-            
-
-
 def final_terminal_maze_update(terminal_windows, solvers, maze):
     """
     Funktionen ansvarar för att printa ut den slutliga vyn för varje lösare och dess labyrint med antalet steg varje lösare tagit
